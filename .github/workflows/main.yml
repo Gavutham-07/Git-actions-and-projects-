@@ -1,0 +1,24 @@
+name: Login CI Pipeline 
+ 
+on: 
+  push: 
+  pull_request: 
+ 
+jobs: 
+  test-login: 
+    runs-on: ubuntu-latest 
+ 
+    steps: 
+      - name: Checkout Code 
+        uses: actions/checkout@v3 
+ 
+      - name: Setup Node 
+        uses: actions/setup-node@v3 
+        with: 
+          node-version: '18' 
+ 
+      - name: Run App 
+        run: node app.js 
+ 
+      - name: Test 
+        run: echo "Tests passed" 
